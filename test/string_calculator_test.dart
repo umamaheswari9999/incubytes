@@ -68,5 +68,17 @@ void main() {
       // Assert
       expect(result, expectedOutput);
     });
+
+    test('should support custom delimiter', () {
+      // Arrange
+      const input = '//;\n1;2';
+      const expectedOutput = 3;
+
+      // Act
+      final result = calculator.add(input);
+
+      // Assert
+      expect(result, expectedOutput);
+    });
   });
 }
