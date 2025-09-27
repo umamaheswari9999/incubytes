@@ -44,5 +44,29 @@ void main() {
       // Assert
       expect(result, expectedOutput);
     });
+
+    test('should return sum for any amount of numbers', () {
+      // Arrange
+      const input = '1,2,3,4,5';
+      const expectedOutput = 15;
+
+      // Act
+      final result = calculator.add(input);
+
+      // Assert
+      expect(result, expectedOutput);
+    });
+
+    test('should handle newlines between numbers', () {
+      // Arrange
+      const input = '1\n2,3';
+      const expectedOutput = 6;
+
+      // Act
+      final result = calculator.add(input);
+
+      // Assert
+      expect(result, expectedOutput);
+    });
   });
 }
