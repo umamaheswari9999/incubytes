@@ -20,5 +20,29 @@ void main() {
       // Assert
       expect(result, expectedOutput);
     });
+
+    test('should return the number for single number input', () {
+      // Arrange
+      const input = '1';
+      const expectedOutput = 1;
+
+      // Act
+      final result = calculator.add(input);
+
+      // Assert
+      expect(result, expectedOutput);
+    });
+
+    test('should return sum for two comma-separated numbers', () {
+      // Arrange
+      const input = '1,5';
+      const expectedOutput = 6;
+
+      // Act
+      final result = calculator.add(input);
+
+      // Assert
+      expect(result, expectedOutput);
+    });
   });
 }

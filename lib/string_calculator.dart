@@ -1,5 +1,14 @@
 class StringCalculator {
   int add(String numbers) {
-    return 0; // Initial implementation to make the first test pass
+    if (numbers.isEmpty) {
+      return 0;
+    }
+    
+    final numberList = numbers.split(',');
+    int sum = 0;
+    for (final number in numberList) {
+      sum += int.parse(number.trim());
+    }
+    return sum;
   }
 }
