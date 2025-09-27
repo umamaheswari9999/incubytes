@@ -4,19 +4,30 @@ class StringCalculator {
       return 0;
     }
     
-    String delimiter = ',';
-    String numbersToProcess = numbers;
+    final delimiterInfo = _extractDelimiter(numbers);
+    final numberList = _splitNumbers(delimiterInfo.numbers, delimiterInfo.delimiter);
+    final result = _calculateSum(numberList);
     
-    // Check for custom delimiter
+    return result;
+  }
+  
+  _DelimiterInfo _extractDelimiter(String numbers) {
     if (numbers.startsWith('//')) {
       final newlineIndex = numbers.indexOf('\n');
       if (newlineIndex != -1) {
-        delimiter = numbers.substring(2, newlineIndex);
-        numbersToProcess = numbers.substring(newlineIndex + 1);
+        final delimiter = numbers.substring(2, newlineIndex);
+        final numbersToProcess = numbers.substring(newlineIndex + 1);
+        return _DelimiterInfo(delimiter, numbersToProcess);
       }
     }
-    
-    final numberList = numbersToProcess.split(RegExp(r'[,\n' + delimiter + ']'));
+    return _DelimiterInfo(',', numbers);
+  }
+  
+  List<String> _splitNumbers(String numbers, String delimiter) {
+    return numbers.split(RegExp(r'[,\n' + delimiter + ']'));
+  }
+  
+  int _calculateSum(List<String> numberList) {
     final List<int> negativeNumbers = [];
     int sum = 0;
     
@@ -37,4 +48,11 @@ class StringCalculator {
     
     return sum;
   }
+}
+
+class _DelimiterInfo {
+  final String delimiter;
+  final String numbers;
+  
+  _DelimiterInfo(this.delimiter, this.numbers);
 }
