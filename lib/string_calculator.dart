@@ -17,12 +17,24 @@ class StringCalculator {
     }
     
     final numberList = numbersToProcess.split(RegExp(r'[,\n' + delimiter + ']'));
+    final List<int> negativeNumbers = [];
     int sum = 0;
+    
     for (final number in numberList) {
       if (number.isNotEmpty) {
-        sum += int.parse(number.trim());
+        final parsedNumber = int.parse(number.trim());
+        if (parsedNumber < 0) {
+          negativeNumbers.add(parsedNumber);
+        } else {
+          sum += parsedNumber;
+        }
       }
     }
+    
+    if (negativeNumbers.isNotEmpty) {
+      throw Exception('negative numbers not allowed ${negativeNumbers.join(',')}');
+    }
+    
     return sum;
   }
 }

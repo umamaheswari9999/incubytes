@@ -80,5 +80,35 @@ void main() {
       // Assert
       expect(result, expectedOutput);
     });
+
+    test('should throw exception for negative numbers', () {
+      // Arrange
+      const input = '1,-2,3';
+
+      // Act & Assert
+      expect(
+        () => calculator.add(input),
+        throwsA(isA<Exception>().having(
+          (e) => e.toString(),
+          'message',
+          contains('negative numbers not allowed'),
+        )),
+      );
+    });
+
+    test('should show all negative numbers in exception message', () {
+      // Arrange
+      const input = '1,-2,-3,4';
+
+      // Act & Assert
+      expect(
+        () => calculator.add(input),
+        throwsA(isA<Exception>().having(
+          (e) => e.toString(),
+          'message',
+          contains('-2,-3'),
+        )),
+      );
+    });
   });
 }
